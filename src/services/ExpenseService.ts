@@ -1,6 +1,21 @@
 import { expenseModel } from "../models/Expense";
 import { readData, writeData } from "../utils/FileHandler";
 
+const months = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+  
 async function addExpense(description:string, amount: number) : Promise<void>{
     const loadExpense : Array<expenseModel> = await readData() as Array<expenseModel>;
 
@@ -77,3 +92,26 @@ async function deleteExpense(id: number) {
     console.log("Not found delete item");
     return;
 }
+
+async function sumMonthExpense(month: number){
+    const list : Array<expenseModel> = await readData();
+    let sumAmount = 0;
+    
+    if(list.length === 0){
+        console.log("Not found data")
+        return;
+    }
+    
+    for(const l of list){
+        let date : string = l.date;
+        const time : Date = new Date(date);
+        let m : number = time.getMonth();
+        if(m === month){
+            sumAmount += l.amount;
+        }
+    }
+    console.log("Total expenses for " +  months[month] + ":" + sumAmount);
+    return;
+}
+
+export {addExpense, updateExpense, sumMonthExpense, summaryExpense, deleteExpense, listExpense};
