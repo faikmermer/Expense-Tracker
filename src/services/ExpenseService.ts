@@ -51,11 +51,11 @@ async function updateExpense(id : number, description: string, amount : number):
 async function listExpense() : Promise<void> {
     
     const list : Array<expenseModel> = await readData();
-    console.log("ID".padEnd(5), "Date".padEnd(10), "Description".padEnd(10), "Amount".padEnd(5));
+    console.log("ID".padEnd(5), "Date".padEnd(30), "Description".padEnd(30), "Amount".padEnd(5));
     
     for(const l of list){
         console.log(
-            String(l.id).padEnd(5), l.date.padEnd(10), l.description.padEnd(10), String(l.amount).padEnd(5)
+            String(l.id).padEnd(5), l.date.padEnd(30), l.description.padEnd(30), String(l.amount).padEnd(5)
         );
     }
 }
@@ -64,13 +64,16 @@ async function listExpense() : Promise<void> {
 async function summaryExpense() : Promise<void> {
     const list : Array<expenseModel> = await readData();
     let sumAmount : number = 0;
+    if(list.length === 0){
+        console.log("Not found Data");
+    }
     for(const l of list){
         sumAmount += l.amount;
     }
     console.log(`Total expenses: $${ sumAmount}`);
 }
 
-async function deleteExpense(id: number) {
+async function deleteExpense(id: number) : Promise<void>{
 
     const list : Array<expenseModel> = await readData();
     let indexID : number = 0;
@@ -93,7 +96,7 @@ async function deleteExpense(id: number) {
     return;
 }
 
-async function sumMonthExpense(month: number){
+async function sumMonthExpense(month: number) : Promise<void>{
     const list : Array<expenseModel> = await readData();
     let sumAmount = 0;
     
@@ -103,14 +106,16 @@ async function sumMonthExpense(month: number){
     }
     
     for(const l of list){
+        
         let date : string = l.date;
         const time : Date = new Date(date);
-        let m : number = time.getMonth();
+        let m : number = time.getMonth() + 1;
+
         if(m === month){
             sumAmount += l.amount;
         }
     }
-    console.log("Total expenses for " +  months[month] + ":" + sumAmount);
+    console.log("Total expenses for " +  months[month - 1] + ": $" + sumAmount);
     return;
 }
 

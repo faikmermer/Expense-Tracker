@@ -4,9 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "ts-node src/index.ts",
+    "start": "ts-node src/controllers/index.ts",
     "build": "tsc",
-    "cli": "node ./dist/index.js"
+    "cli": "node ./dist/controllers/index.js"
   },
   "keywords": [],
   "author": "",
@@ -17,7 +17,6 @@
     "typescript": "^5.9.2"
   },
   "bin": {
-    "expense-tracker": "./dist/index.js"
+    "expense-tracker": "./dist/controllers/index.js"
   }
-  
 }
